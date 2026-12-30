@@ -1,0 +1,75 @@
+.center-pane { -fx-background-color: white; }
+.board { -fx-background-color: white; }
+
+.tray {
+    -fx-fill: #f7f9fc;
+    -fx-stroke: #1f3055;
+    -fx-stroke-width: 2;
+}
+.work-area {
+    -fx-fill: transparent;
+    -fx-stroke: #c9d3e6;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-dash-array: 6 6;
+}
+
+.chip { -fx-background-color: #e7e7e7; -fx-background-radius: 3; }
+.chip-text { -fx-text-fill: #444444; }
+.chip.placed { -fx-background-color: #e3f4e6; }
+.chip.wrong { -fx-background-color: #fbd5d5; }
+/* Borders show the state of every chip, including ones with a custom color. */
+
+.chip.wrong { -fx-border-color: #c62828; -fx-border-width: 2; -fx-border-radius: 3; }
+
+.anchor-dot { -fx-fill: #4472c4; -fx-stroke: #1f3055; }
+.anchor-dot.admin { -fx-fill: #ffb74d; -fx-stroke: #a35c00; }
+.anchor-dot.open { -fx-fill: #1de9b6; -fx-stroke: #00796b; }
+.anchor-dot.waiting { -fx-fill: #c3cbdb; -fx-stroke: #8693ac; }
+.anchor-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #555555;
+    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-padding: 0 4 0 4;
+}
+
+.caption { -fx-text-fill: #222222; }
+
+.mode-label { -fx-font-weight: bold; -fx-text-fill: #1f3055; }
+.hint-bar {
+    -fx-background-color: #fff8e1;
+    -fx-border-color: #e0c97a;
+    -fx-border-width: 1 0 1 0;
+    -fx-padding: 8 14 8 14;
+    -fx-min-height: 42;
+}
+.hint-label { -fx-font-style: italic; -fx-font-size: 17px; -fx-text-fill: #5b4a00; }
+.hint-label.placeholder { -fx-font-size: 14px; -fx-text-fill: #a39a72; }
+.status-label { -fx-font-size: 14px; -fx-text-fill: #1f3055; }
+
+.end-panel {
+    -fx-background-color: white;
+    -fx-border-color: #1f3055;
+    -fx-border-width: 2;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 24, 0, 0, 6);
+}
+.end-title { -fx-font-size: 28px; -fx-font-weight: bold; }
+
+.page-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+    -fx-padding: 0 0 0 10;
+}
+
+.end-scroll,
+.end-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.end-scroll {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}

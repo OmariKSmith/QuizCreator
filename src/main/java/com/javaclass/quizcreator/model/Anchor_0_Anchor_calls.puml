@@ -1,0 +1,205 @@
+@startuml
+
+/' diagram meta data start
+config=CallConfiguration;
+{
+  "rootMethod": "com.javaclass.quizcreator.model.Anchor#Anchor(String,String,double,double,Integer)",
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": true,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": true,
+    "cutInterfaceStructures": true,
+    "cutDataStructures": true,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showMethodParametersTypes": false,
+    "showMethodParametersNames": false,
+    "showMethodReturnType": false,
+    "showPackageLevels": 2,
+    "showCallOrder": false,
+    "edgeMode": "MethodsOnly", // TypesOnly, MethodsOnly, TypesAndMethods, MethodsAndDirectTypeUsage
+    "showDetailedClassStructure": false
+  },
+  "rootClass": "com.javaclass.quizcreator.model.Anchor",
+  "extensionCallbackMethod": "sadsad" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="LR"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_839711594 { 
+   	label=javaclass
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_1787719969 { 
+   	label=quizcreator
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   subgraph cluster_2100740711 { 
+   	label=JsonQuizStore
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   JsonQuizStore1104171235XXXload2480197[
+	label="+ load()"
+	style=filled
+	fillcolor=white
+	tooltip="JsonQuizStore
+
+ @throws LayoutFormatException if the file is not a usable quiz "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_219185322 { 
+   	label=Quiz
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Quiz1481051245XXXduplicatePage2025855158[
+	label="+ duplicatePage()"
+	style=filled
+	fillcolor=white
+	tooltip="Quiz
+
+ Inserts a copy of the page just after it and returns the copy. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_344843285 { 
+   	label=Layout
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Layout1481051245XXXaddChip544233120[
+	label="+ addChip()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+ Creates a chip and its anchor together, and returns the new anchor. "
+	fontcolor=darkgreen
+];
+
+Layout1481051245XXXcopy1808118735[
+	label="+ copy()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+ A deep copy of this page. Every chip, anchor and caption gets a new id. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_648420490 { 
+   	label=Anchor
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Anchor1481051245XXXAnchor1738560566[
+	label="+ Anchor()"
+	style=filled
+	fillcolor=white
+	tooltip="Anchor
+
+&#10;  @param order the step number, or null if the anchor can be filled at any time&#10; "
+	penwidth=4
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_887174621 { 
+   	label=AdminMode
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   AdminMode90771489XXXaddChip2013066710[
+	label="+ addChip()"
+	style=filled
+	fillcolor=white
+	tooltip="AdminMode
+
+ Creates a chip and puts its anchor in the next free spot of the work area. "
+	fontcolor=darkgreen
+];
+} 
+} 
+} 
+
+'edges    
+AdminMode90771489XXXaddChip2013066710 -> Layout1481051245XXXaddChip544233120;
+JsonQuizStore1104171235XXXload2480197 -> Anchor1481051245XXXAnchor1738560566;
+Layout1481051245XXXaddChip544233120 -> Anchor1481051245XXXAnchor1738560566;
+Layout1481051245XXXcopy1808118735 -> Anchor1481051245XXXAnchor1738560566;
+Quiz1481051245XXXduplicatePage2025855158 -> Layout1481051245XXXcopy1808118735;
+    
+}
+@enduml

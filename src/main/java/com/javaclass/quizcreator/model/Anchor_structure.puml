@@ -1,0 +1,238 @@
+@startuml
+
+/' diagram meta data start
+config=StructureConfiguration;
+{
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": true,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": true,
+    "cutInterfaceStructures": true,
+    "cutDataStructures": true,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showClassGenericTypes": true,
+    "showMethods": true,
+    "showMethodParameterNames": true,
+    "showMethodParameterTypes": true,
+    "showMethodReturnType": true,
+    "showPackageLevels": 2,
+    "showDetailedClassStructure": true
+  },
+  "rootClass": "com.javaclass.quizcreator.model.Anchor",
+  "extensionCallbackMethod": "sadsad" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="TB"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_839711594 { 
+   	label=javaclass
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_1787719969 { 
+   	label=quizcreator
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   Anchor1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Anchor</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   chipId: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   order: Integer [0..1]</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AnchorView1863590864[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AnchorView</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   anchor: Anchor [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chip: Chip [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   dot: Circle [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   label: Label [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ refreshLabel()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+BoardElement1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)BoardElement</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   id: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   x: double [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   y: double [1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ moveTo(x: double, y: double)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+Caption1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Caption</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   bold: boolean [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   color: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   fontSize: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   text: String [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- clampSize(size: int): int</TD></TR>
+<TR><TD ALIGN="LEFT" >+ normalizeColor(color: String): String</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+CaptionView1863590864[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)CaptionView</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   caption: Caption [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ refresh()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+ColorCode1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)ColorCode</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ isValid(color: String): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >+ normalize(color: String, fallback: String): String</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+Layout1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Layout</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   anchors: List&lt;Anchor&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   captions: List&lt;Caption&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chips: List&lt;Chip&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   listeners: List&lt;Runnable&gt; [0..*]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   name: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   workHeight: double [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   workWidth: double [1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ addCaption(text: String, color: String, fontSize: int, bold: boolean, x: double, y: double): Caption</TD></TR>
+<TR><TD ALIGN="LEFT" >+ addChangeListener(listener: Runnable)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ addChip(text: String, hint: String, x: double, y: double): Anchor</TD></TR>
+<TR><TD ALIGN="LEFT" >+ anchorFor(chip: Chip): Anchor</TD></TR>
+<TR><TD ALIGN="LEFT" >+ chipFor(anchor: Anchor): Chip</TD></TR>
+<TR><TD ALIGN="LEFT" >+ copy(newName: String): Layout</TD></TR>
+<TR><TD ALIGN="LEFT" >+ findChip(id: String): Optional&lt;Chip&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ markChanged()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ newId(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ removeCaption(caption: Caption)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ removeChip(chip: Chip)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ restore(chip: Chip)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ restore(anchor: Anchor)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ restore(caption: Caption)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+} 
+
+'edges    
+AnchorView1863590864 -> Anchor1481051245[label="anchor
+[0..1]"];
+BoardElement1481051245 -> Anchor1481051245[arrowhead=none, arrowtail=empty, dir=both];
+BoardElement1481051245 -> Caption1481051245[arrowhead=none, arrowtail=empty, dir=both];
+Caption1481051245 -> ColorCode1481051245[label="normalizeColor() -> normalize()"];
+CaptionView1863590864 -> Caption1481051245[label="caption
+[0..1]"];
+Layout1481051245 -> Anchor1481051245[label="anchors
+[0..*]"];
+Layout1481051245 -> Caption1481051245[label="captions
+[0..*]"];
+    
+}
+@enduml

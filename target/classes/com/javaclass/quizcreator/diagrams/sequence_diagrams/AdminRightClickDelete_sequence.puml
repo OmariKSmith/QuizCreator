@@ -1,0 +1,57 @@
+@startuml AdminRightClickDelete
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor Admin
+participant "ChipView / AnchorView\n/ CaptionView" as View
+participant AdminMode as Mode
+participant ContextMenu as Menu
+participant Dialogs
+participant Layout as Page
+participant Quiz
+participant MainWindow as Window
+participant BoardView as Board
+
+Admin -> View : right-click
+View -> Mode : onContextMenuRequested
+Mode -> Menu : show(menu for this item)
+
+alt Delete chip (from the chip or its anchor)
+  Admin -> Menu : choose Delete chip
+  Menu -> Mode : deleteChip(chip)
+  Mode -> Dialogs : confirm("Delete \"text\" and its anchor?")
+  alt Admin confirms
+    Dialogs --> Mode : true
+    Mode -> Page : removeChip(chip)
+    Page -> Page : remove the chip
+    Page -> Page : remove the anchor whose chipId matches
+    Page -> Quiz : markChanged()
+    Quiz -> Window : change listener (dirty, title shows *)
+    Mode -> Board : refresh()
+    Board -> Board : rebuild views,\nthe tray closes the gap
+    Mode --> Admin : status("Deleted the chip and its anchor.")
+  else Admin cancels
+    Dialogs --> Mode : false
+    note right of Mode : nothing is deleted
+  end
+
+else Delete text (caption)
+  Admin -> Menu : choose Delete text
+  Menu -> Mode : delete action
+  note right of Mode : no confirmation is asked\nfor a caption
+  Mode -> Page : removeCaption(caption)
+  Page -> Quiz : markChanged()
+  Quiz -> Window : dirty = true
+  Mode -> Board : refresh()
+  Mode --> Admin : status("Deleted the text.")
+end
+
+note over Admin, Board
+  A chip and its anchor are always deleted together,
+  so the "one anchor per chip" rule cannot be broken.
+  There is no undo, but the file on disk is unchanged
+  until the admin saves.
+end note
+@enduml

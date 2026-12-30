@@ -1,0 +1,379 @@
+@startuml
+
+/' diagram meta data start
+config=StructureConfiguration;
+{
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": false,
+    "cutTests": true,
+    "cutClient": false,
+    "cutDataAccess": true,
+    "cutInterfaceStructures": false,
+    "cutDataStructures": true,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showClassGenericTypes": true,
+    "showMethods": true,
+    "showMethodParameterNames": true,
+    "showMethodParameterTypes": true,
+    "showMethodReturnType": true,
+    "showPackageLevels": 2,
+    "showDetailedClassStructure": true
+  },
+  "rootClass": "com.javaclass.quizcreator.ui.AnchorView",
+  "extensionCallbackMethod": "" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="TB"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_839711594 { 
+   	label=javaclass
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_1787719969 { 
+   	label=quizcreator
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   AdminMode90771489[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AdminMode</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   board: BoardView [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   layout: Layout [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   status: Consumer&lt;String&gt; [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ addCaption()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ addChip(text: String, hint: String)</TD></TR>
+<TR><TD ALIGN="LEFT" >- attachMenu(node: Node, menu: Supplier&lt;ContextMenu&gt;)</TD></TR>
+<TR><TD ALIGN="LEFT" >- captionMenu(caption: Caption): ContextMenu</TD></TR>
+<TR><TD ALIGN="LEFT" >- chipMenu(chip: Chip): ContextMenu</TD></TR>
+<TR><TD ALIGN="LEFT" >- deleteChip(chip: Chip)</TD></TR>
+<TR><TD ALIGN="LEFT" >- editCaption(caption: Caption)</TD></TR>
+<TR><TD ALIGN="LEFT" >- editChip(chip: Chip)</TD></TR>
+<TR><TD ALIGN="LEFT" >- editChipColor(chip: Chip)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ install(board: BoardView)</TD></TR>
+<TR><TD ALIGN="LEFT" >- makeMovable(node: Node, saveSpot: Runnable, insetRight: double, insetBottom: double)</TD></TR>
+<TR><TD ALIGN="LEFT" >- owner(): Window</TD></TR>
+<TR><TD ALIGN="LEFT" >+ uninstall()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+Anchor1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Anchor</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   chipId: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   order: Integer [0..1]</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+AnchorView1863590864[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)AnchorView</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   anchor: Anchor [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chip: Chip [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   dot: Circle [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   label: Label [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ refreshLabel()</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+BoardElement1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)BoardElement</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   id: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   x: double [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   y: double [1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ moveTo(x: double, y: double)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+BoardView1863590864[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)BoardView</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   anchorLayer: Pane [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   anchorViews: List&lt;AnchorView&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   captionLayer: Pane [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   captionViews: List&lt;CaptionView&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chipLayer: Pane [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chipViews: List&lt;ChipView&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   effects: Group [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   layout: Layout [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   mode: BoardMode [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   tray: ChipTray [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   trayBox: Rectangle [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   workBox: Rectangle [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   workTop: double [1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >+ anchorViews(): List&lt;AnchorView&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ captionViews(): List&lt;CaptionView&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ chipViews(): List&lt;ChipView&gt;</TD></TR>
+<TR><TD ALIGN="LEFT" >+ display(newLayout: Layout, newMode: BoardMode)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ effects(): Group</TD></TR>
+<TR><TD ALIGN="LEFT" >- installMode()</TD></TR>
+<TR><TD ALIGN="LEFT" >- layer(): Pane</TD></TR>
+<TR><TD ALIGN="LEFT" >- rebuild()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ refresh()</TD></TR>
+<TR><TD ALIGN="LEFT" >- uninstallMode()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ workTop(): double</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+Caption1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Caption</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   bold: boolean [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   color: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   fontSize: int [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   text: String [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- clampSize(size: int): int</TD></TR>
+<TR><TD ALIGN="LEFT" >+ normalizeColor(color: String): String</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+Chip1481051245[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)Chip</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   color: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   hint: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   id: String [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   text: String [0..1]</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+MainWindow1936723045[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)MainWindow</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   adminActive: BooleanProperty [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   adminBar: HBox [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   adminMode: AdminMode [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   board: BoardView [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chipHint: TextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   chipText: TextField [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   dirty: boolean [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   endPanel: VBox [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   endSummary: Label [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   endTitle: Label [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   file: Path [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   hintLabel: Label [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   mode: Mode [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   modeBar: HBox [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   modeLabel: Label [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   page: Layout [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   pageBar: HBox [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   pageBox: ComboBox&lt;Layout&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   pageLabel: Label [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   playBar: HBox [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   playMode: PlayMode [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   playPageBox: ComboBox&lt;Layout&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   quiz: Quiz [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   run: QuizRun [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   stage: Stage [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   statusLabel: Label [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   store: QuizStore [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   updatingPages: boolean [1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" ># adminMode(): AdminMode</TD></TR>
+<TR><TD ALIGN="LEFT" ># board(): BoardView</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildAdminBar()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildBottom()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildCenter()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildPageBar()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildPlayBar()</TD></TR>
+<TR><TD ALIGN="LEFT" >- buildTop()</TD></TR>
+<TR><TD ALIGN="LEFT" >- chooser(title: String): FileChooser</TD></TR>
+<TR><TD ALIGN="LEFT" >- confirmDiscard(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" ># currentLayout(): Layout</TD></TR>
+<TR><TD ALIGN="LEFT" >- deletePage()</TD></TR>
+<TR><TD ALIGN="LEFT" ># endSummaryText(): String</TD></TR>
+<TR><TD ALIGN="LEFT" ># enterAdmin()</TD></TR>
+<TR><TD ALIGN="LEFT" ># enterPlay()</TD></TR>
+<TR><TD ALIGN="LEFT" >- fileMenu(): Menu</TD></TR>
+<TR><TD ALIGN="LEFT" >+ finished(session: PlaySession)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ hint(hint: String)</TD></TR>
+<TR><TD ALIGN="LEFT" ># hintText(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- item(text: String, shortcut: String, action: Runnable): MenuItem</TD></TR>
+<TR><TD ALIGN="LEFT" >- movePage(offset: int)</TD></TR>
+<TR><TD ALIGN="LEFT" >- newQuiz()</TD></TR>
+<TR><TD ALIGN="LEFT" >- open()</TD></TR>
+<TR><TD ALIGN="LEFT" ># playRun(): QuizRun</TD></TR>
+<TR><TD ALIGN="LEFT" ># quiz(): Quiz</TD></TR>
+<TR><TD ALIGN="LEFT" >- refreshPageBox()</TD></TR>
+<TR><TD ALIGN="LEFT" >- renamePage()</TD></TR>
+<TR><TD ALIGN="LEFT" >- save(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- saveAs(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- showAdminPage()</TD></TR>
+<TR><TD ALIGN="LEFT" >- showPlayPage()</TD></TR>
+<TR><TD ALIGN="LEFT" >- showResults()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ status(message: String)</TD></TR>
+<TR><TD ALIGN="LEFT" ># statusText(): String</TD></TR>
+<TR><TD ALIGN="LEFT" >- unlock(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateTitle()</TD></TR>
+<TR><TD ALIGN="LEFT" ># useQuiz(newQuiz: Quiz, newFile: Path)</TD></TR>
+<TR><TD ALIGN="LEFT" >- write(path: Path): boolean</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+
+PlayMode90771489[
+	label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="4" CELLSPACING="0">
+<TR><TD ALIGN="LEFT" >(C)PlayMode</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >-   blinkers: List&lt;Animation&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   board: BoardView [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   busy: boolean [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   finished: boolean [1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   listener: Listener [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   random: Random [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   running: List&lt;Animation&gt; [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   session: PlaySession [0..1]</TD></TR>
+<TR><TD ALIGN="LEFT" >-   sounds: SoundCues [0..1]</TD></TR>
+<HR/>
+<TR><TD ALIGN="LEFT" >- accept(chip: ChipView, target: AnchorView)</TD></TR>
+<TR><TD ALIGN="LEFT" >- drop(chip: ChipView)</TD></TR>
+<TR><TD ALIGN="LEFT" >- finish()</TD></TR>
+<TR><TD ALIGN="LEFT" >- goHome(chip: ChipView)</TD></TR>
+<TR><TD ALIGN="LEFT" >- hintText(view: ChipView): String</TD></TR>
+<TR><TD ALIGN="LEFT" >+ install(board: BoardView)</TD></TR>
+<TR><TD ALIGN="LEFT" >- nearestUnfilledAnchor(chip: ChipView): AnchorView</TD></TR>
+<TR><TD ALIGN="LEFT" >- play(animation: Animation, whenDone: Runnable)</TD></TR>
+<TR><TD ALIGN="LEFT" >- reject(chip: ChipView)</TD></TR>
+<TR><TD ALIGN="LEFT" >+ shufflesTray(): boolean</TD></TR>
+<TR><TD ALIGN="LEFT" >- stopAll()</TD></TR>
+<TR><TD ALIGN="LEFT" >- stopBlinking()</TD></TR>
+<TR><TD ALIGN="LEFT" >+ uninstall()</TD></TR>
+<TR><TD ALIGN="LEFT" >- updateAnchors()</TD></TR>
+<TR><TD ALIGN="LEFT" >- wire(view: ChipView)</TD></TR>
+</TABLE>>
+	style=filled
+	margin=0
+	shape=plaintext
+	fillcolor="#FFFFFF"
+];
+} 
+} 
+
+'edges    
+AdminMode90771489 -> BoardView1863590864[label="board
+[0..1]"];
+AnchorView1863590864 -> Anchor1481051245[label="anchor
+[0..1]"];
+AnchorView1863590864 -> Chip1481051245[label="chip
+[0..1]"];
+BoardElement1481051245 -> Anchor1481051245[arrowhead=none, arrowtail=empty, dir=both];
+BoardElement1481051245 -> Caption1481051245[arrowhead=none, arrowtail=empty, dir=both];
+BoardView1863590864 -> AnchorView1863590864[label="anchorViews
+[0..1]"];
+BoardView1863590864 -> PlayMode90771489[label="mode
+[0..1]", arrowhead=none];
+MainWindow1936723045 -> BoardView1863590864[label="board
+[0..1]"];
+MainWindow1936723045 -> PlayMode90771489[label="playMode
+[0..1]"];
+PlayMode90771489 -> AdminMode90771489[arrowhead=none];
+PlayMode90771489 -> BoardView1863590864[label="board
+[0..1]"];
+    
+}
+@enduml

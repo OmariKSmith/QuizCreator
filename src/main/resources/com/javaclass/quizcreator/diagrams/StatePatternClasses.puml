@@ -1,0 +1,97 @@
+@startuml StatePatternClasses
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class MainWindow <<selects the state>> {
+  - board : BoardView
+  - playMode : PlayMode
+  - adminMode : AdminMode
+  ~ enterPlay()
+  ~ enterAdmin()
+  - showPlayPage()
+  - showAdminPage()
+}
+
+class BoardView <<context>> {
+  - mode : BoardMode
+  - layout : Layout
+  + display(layout, mode)
+  + refresh()
+  + chipViews() : List<ChipView>
+  + anchorViews() : List<AnchorView>
+  + captionViews() : List<CaptionView>
+  + workTop() : double
+  + showGrid(spacing)
+  - installMode()
+  - uninstallMode()
+}
+
+interface BoardMode <<state>> {
+  + install(board : BoardView)
+  + uninstall()
+  + shufflesTray() : boolean
+}
+
+class AdminMode <<concrete state>> {
+  - grid : SnapGrid
+  + install(board)
+  + uninstall()
+  + addChip(text, hint)
+  + addCaption()
+  - makeMovable(node, saveSpot, ...)
+  - chipMenu(chip) : ContextMenu
+  - captionMenu(caption) : ContextMenu
+}
+
+class PlayMode <<concrete state>> {
+  - session : PlaySession
+  - busy : boolean
+  - finished : boolean
+  + install(board)
+  + uninstall()
+  + shufflesTray() : boolean
+  - drop(chip)
+  - accept(chip, anchor)
+  - reject(chip)
+  - finish()
+}
+
+interface "PlayMode.Listener" as Listener {
+  + status(message)
+  + hint(hint)
+  + finished(session)
+}
+
+class ChipView
+class AnchorView
+class CaptionView
+
+MainWindow *-- BoardView
+MainWindow o-- AdminMode : keeps both states\nand reuses them
+MainWindow o-- PlayMode
+MainWindow ..|> Listener
+
+BoardView o-- "0..1" BoardMode : current mode
+BoardMode <|.. AdminMode
+BoardMode <|.. PlayMode
+
+PlayMode --> Listener : reports to
+BoardMode ..> BoardView : installs behavior on
+BoardView *-- ChipView
+BoardView *-- AnchorView
+BoardView *-- CaptionView
+
+note right of BoardMode
+  install: attach handlers to the views the board just built
+  uninstall: stop animations and release the board
+  shufflesTray: play mode shuffles the chips, admin does not
+end note
+
+note bottom of BoardView
+  display(layout, mode) runs, in order:
+  1. old mode.uninstall()
+  2. rebuild all views
+  3. new mode.install(this)
+end note
+@enduml

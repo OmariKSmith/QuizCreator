@@ -1,0 +1,82 @@
+@startuml DropSequence
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor Player
+participant "ChipView\n+ Draggable" as Chip
+participant PlayMode
+participant PlaySession as Session
+participant NumberedOrder as Order
+participant "Animations\n+ SoundCues" as Fx
+participant "MainWindow\n(PlayMode.Listener)" as Window
+participant QuizRun as Run
+participant BoardView as Board
+
+== Pick up the chip ==
+Player -> Chip : press and drag
+Chip -> PlayMode : canDrag()
+PlayMode --> Chip : true (not busy, not placed, not finished)
+Chip -> PlayMode : started()
+PlayMode -> Window : hint(chip's hint)
+note right of Window : shown in the hint bar\nabove the component area
+
+== Drop the chip ==
+Player -> Chip : release mouse
+Chip -> PlayMode : released()
+PlayMode -> PlayMode : drop(chip)\nnearestUnfilledAnchor(chip)
+
+alt no open anchor within SNAP_DISTANCE
+  PlayMode -> Fx : glide(chip, home)
+  note right of PlayMode : empty space is not an answer,\nso no miss is counted
+else an anchor is close enough
+  PlayMode -> Session : submit(chip, anchor)
+  Session -> Session : isOpen(anchor)
+  Session -> Order : isAllowed(anchor, session)
+  Order --> Session : true / false\n(all lower order numbers filled?)
+
+  alt NOT_AVAILABLE (already filled, or an earlier step is still open)
+    Session --> PlayMode : NOT_AVAILABLE
+    PlayMode -> Window : status("not open yet ...")
+    PlayMode -> Fx : glide(chip, home)
+  else WRONG (open anchor, different chip)
+    Session -> Session : misses++
+    Session --> PlayMode : WRONG
+    PlayMode -> Window : status("Not quite ... Missed drops: n")
+    PlayMode -> Fx : tryAgain() sound
+    PlayMode -> Fx : shake(chip), then glide(chip, home)
+  else CORRECT
+    Session -> Session : mark anchor filled
+    Session --> PlayMode : CORRECT
+    PlayMode -> PlayMode : accept(chip, anchor)\nchip.markPlaced()
+    PlayMode -> Window : status("Correct!")
+    PlayMode -> Fx : success() sound, burst(anchor)
+    PlayMode -> Fx : glide(chip, anchor), then pop(chip)
+    Fx --> PlayMode : animation finished
+    PlayMode -> PlayMode : updateAnchors()\n(open anchors blink, locked ones grey)
+    PlayMode -> Session : isComplete()
+
+    opt every anchor on this page is filled
+      Session --> PlayMode : true
+      PlayMode -> Window : status("Every chip is in place!")
+      PlayMode -> Fx : complete() sound, big burst
+      PlayMode -> PlayMode : pause 1.4 s
+      PlayMode -> Window : finished(session)
+      Window -> Run : recordFinished(session)
+
+      alt Run.hasNext()
+        Window -> Run : advance()
+        Window -> Window : showPlayPage()
+        Window -> Board : display(next page, playMode)
+        Board -> PlayMode : uninstall()
+        Board -> Board : rebuild views
+        Board -> PlayMode : install(board)\nnew PlaySession for the next page
+      else last page
+        Window -> Window : showResults()
+        note right of Window : end panel lists misses\nper page and the total
+      end
+    end
+  end
+end
+@enduml

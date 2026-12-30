@@ -1,0 +1,346 @@
+@startuml
+
+/' diagram meta data start
+config=CallConfiguration;
+{
+  "rootMethod": "com.javaclass.quizcreator.model.Anchor#getOrder()",
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": true,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": true,
+    "cutInterfaceStructures": true,
+    "cutDataStructures": true,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showMethodParametersTypes": false,
+    "showMethodParametersNames": false,
+    "showMethodReturnType": false,
+    "showPackageLevels": 2,
+    "showCallOrder": false,
+    "edgeMode": "MethodsOnly", // TypesOnly, MethodsOnly, TypesAndMethods, MethodsAndDirectTypeUsage
+    "showDetailedClassStructure": false
+  },
+  "rootClass": "com.javaclass.quizcreator.model.Anchor",
+  "extensionCallbackMethod": "sadsad" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="LR"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_839711594 { 
+   	label=javaclass
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_1787719969 { 
+   	label=quizcreator
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   subgraph cluster_1120039854 { 
+   	label=MainWindow
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   MainWindow1936723045XXXfinished1218906974[
+	label="+ finished()"
+	style=filled
+	fillcolor=white
+	tooltip="MainWindow
+
+null"
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_1513151141 { 
+   	label=NumberedOrder
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   NumberedOrder1481051245XXXisAllowed1159818759[
+	label="+ isAllowed()"
+	style=filled
+	fillcolor=white
+	tooltip="NumberedOrder
+
+&#10;  Whether the order rules allow this anchor to be filled right now.&#10;  Whether it is already filled is checked separately by the session.&#10; "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_1862704136 { 
+   	label=AnchorView
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   AnchorView1863590864XXXrefreshLabel0[
+	label="+ refreshLabel()"
+	style=filled
+	fillcolor=white
+	tooltip="AnchorView
+
+ Rebuilds the admin label after the chip text or order number changed. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_2100740711 { 
+   	label=JsonQuizStore
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   JsonQuizStore1104171235XXXsave747974254[
+	label="+ save()"
+	style=filled
+	fillcolor=white
+	tooltip="JsonQuizStore
+
+null"
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_219185322 { 
+   	label=Quiz
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Quiz1481051245XXXduplicatePage2025855158[
+	label="+ duplicatePage()"
+	style=filled
+	fillcolor=white
+	tooltip="Quiz
+
+ Inserts a copy of the page just after it and returns the copy. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_249332575 { 
+   	label=PlaySession
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   PlaySession1481051245XXXisOpen1965534933[
+	label="+ isOpen()"
+	style=filled
+	fillcolor=white
+	tooltip="PlaySession
+
+ True if the anchor is empty and the order rules allow it to be filled now. "
+	fontcolor=darkgreen
+];
+
+PlaySession1481051245XXXsubmit2098833845[
+	label="+ submit()"
+	style=filled
+	fillcolor=white
+	tooltip="PlaySession
+
+ Checks a drop and updates the score. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_344843285 { 
+   	label=Layout
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Layout1481051245XXXcopy1808118735[
+	label="+ copy()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+ A deep copy of this page. Every chip, anchor and caption gets a new id. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_48123974 { 
+   	label=PlayMode
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   PlayMode90771489XXXinstall397793931[
+	label="+ install()"
+	style=filled
+	fillcolor=white
+	tooltip="PlayMode
+
+ Called after the board has built its views. Attach behavior to them here. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_516043283 { 
+   	label=BoardView
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   BoardView1863590864XXXdisplay1994244853[
+	label="+ display()"
+	style=filled
+	fillcolor=white
+	tooltip="BoardView
+
+ Shows a layout in the given mode, rebuilding everything once. "
+	fontcolor=darkgreen
+];
+
+BoardView1863590864XXXrefresh0[
+	label="+ refresh()"
+	style=filled
+	fillcolor=white
+	tooltip="BoardView
+
+ Rebuilds the views from the layout, for example after an edit or to restart play. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_648420490 { 
+   	label=Anchor
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Anchor1481051245XXXgetOrder0[
+	label="+ getOrder()"
+	style=filled
+	fillcolor=white
+	tooltip="Anchor
+
+ The step number, or null when the anchor can be filled at any time. "
+	penwidth=4
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_887174621 { 
+   	label=AdminMode
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   AdminMode90771489XXXaddCaption0[
+	label="+ addCaption()"
+	style=filled
+	fillcolor=white
+	tooltip="AdminMode
+
+ Asks for caption details and adds the caption near the top of the work area. "
+	fontcolor=darkgreen
+];
+
+AdminMode90771489XXXaddChip2013066710[
+	label="+ addChip()"
+	style=filled
+	fillcolor=white
+	tooltip="AdminMode
+
+ Creates a chip and puts its anchor in the next free spot of the work area. "
+	fontcolor=darkgreen
+];
+
+AdminMode90771489XXXinstall397793931[
+	label="+ install()"
+	style=filled
+	fillcolor=white
+	tooltip="AdminMode
+
+ Called after the board has built its views. Attach behavior to them here. "
+	fontcolor=darkgreen
+];
+} 
+} 
+} 
+
+'edges    
+AdminMode90771489XXXaddCaption0 -> BoardView1863590864XXXrefresh0;
+AdminMode90771489XXXaddChip2013066710 -> BoardView1863590864XXXrefresh0;
+AdminMode90771489XXXinstall397793931 -> BoardView1863590864XXXrefresh0;
+AnchorView1863590864XXXrefreshLabel0 -> Anchor1481051245XXXgetOrder0;
+BoardView1863590864XXXdisplay1994244853 -> PlayMode90771489XXXinstall397793931;
+BoardView1863590864XXXrefresh0 -> PlayMode90771489XXXinstall397793931;
+JsonQuizStore1104171235XXXsave747974254 -> Anchor1481051245XXXgetOrder0;
+Layout1481051245XXXcopy1808118735 -> Anchor1481051245XXXgetOrder0;
+MainWindow1936723045XXXfinished1218906974 -> BoardView1863590864XXXdisplay1994244853;
+NumberedOrder1481051245XXXisAllowed1159818759 -> Anchor1481051245XXXgetOrder0;
+PlayMode90771489XXXinstall397793931 -> Anchor1481051245XXXgetOrder0;
+PlaySession1481051245XXXisOpen1965534933 -> NumberedOrder1481051245XXXisAllowed1159818759;
+PlaySession1481051245XXXsubmit2098833845 -> PlaySession1481051245XXXisOpen1965534933;
+Quiz1481051245XXXduplicatePage2025855158 -> Layout1481051245XXXcopy1808118735;
+    
+}
+@enduml

@@ -1,0 +1,295 @@
+@startuml
+
+/' diagram meta data start
+config=CallConfiguration;
+{
+  "rootMethod": "com.javaclass.quizcreator.model.Anchor#getChipId()",
+  "projectClassification": {
+    "searchMode": "OpenProject", // OpenProject, AllProjects
+    "includedProjects": "",
+    "pathEndKeywords": "*.impl",
+    "isClientPath": "",
+    "isClientName": "",
+    "isTestPath": "",
+    "isTestName": "",
+    "isMappingPath": "",
+    "isMappingName": "",
+    "isDataAccessPath": "",
+    "isDataAccessName": "",
+    "isDataStructurePath": "",
+    "isDataStructureName": "",
+    "isInterfaceStructuresPath": "",
+    "isInterfaceStructuresName": "",
+    "isEntryPointPath": "",
+    "isEntryPointName": "",
+    "treatFinalFieldsAsMandatory": false
+  },
+  "graphRestriction": {
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "removeByInheritance": "", // inheritance/annotation based filtering is done in a second step
+    "removeByAnnotation": "",
+    "removeByClassPackage": "", // cleanup the graph after inheritance/annotation based filtering is done
+    "removeByClassName": "",
+    "cutMappings": false,
+    "cutEnum": true,
+    "cutTests": true,
+    "cutClient": true,
+    "cutDataAccess": true,
+    "cutInterfaceStructures": true,
+    "cutDataStructures": true,
+    "cutGetterAndSetter": true,
+    "cutConstructors": true
+  },
+  "graphTraversal": {
+    "forwardDepth": 3,
+    "backwardDepth": 3,
+    "classPackageExcludeFilter": "",
+    "classPackageIncludeFilter": "",
+    "classNameExcludeFilter": "",
+    "classNameIncludeFilter": "",
+    "methodNameExcludeFilter": "",
+    "methodNameIncludeFilter": "",
+    "hideMappings": false,
+    "hideDataStructures": false,
+    "hidePrivateMethods": true,
+    "hideInterfaceCalls": true, // indirection: implementation -> interface (is hidden) -> implementation
+    "onlyShowApplicationEntryPoints": false, // root node is included
+    "useMethodCallsForStructureDiagram": "ForwardOnly" // ForwardOnly, BothDirections, No
+  },
+  "details": {
+    "aggregation": "GroupByClass", // ByClass, GroupByClass, None
+    "showMethodParametersTypes": false,
+    "showMethodParametersNames": false,
+    "showMethodReturnType": false,
+    "showPackageLevels": 2,
+    "showCallOrder": false,
+    "edgeMode": "MethodsOnly", // TypesOnly, MethodsOnly, TypesAndMethods, MethodsAndDirectTypeUsage
+    "showDetailedClassStructure": false
+  },
+  "rootClass": "com.javaclass.quizcreator.model.Anchor",
+  "extensionCallbackMethod": "sadsad" // qualified.class.name#methodName - signature: public static String method(String)
+}
+diagram meta data end '/
+
+
+
+digraph g {
+    rankdir="LR"
+    splines=polyline
+    
+
+'nodes 
+subgraph cluster_839711594 { 
+   	label=javaclass
+	labeljust=l
+	fillcolor="#ececec"
+	style=filled
+   
+   subgraph cluster_1787719969 { 
+   	label=quizcreator
+	labeljust=l
+	fillcolor="#d8d8d8"
+	style=filled
+   
+   subgraph cluster_2100740711 { 
+   	label=JsonQuizStore
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   JsonQuizStore1104171235XXXsave747974254[
+	label="+ save()"
+	style=filled
+	fillcolor=white
+	tooltip="JsonQuizStore
+
+null"
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_219185322 { 
+   	label=Quiz
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Quiz1481051245XXXduplicatePage2025855158[
+	label="+ duplicatePage()"
+	style=filled
+	fillcolor=white
+	tooltip="Quiz
+
+ Inserts a copy of the page just after it and returns the copy. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_249332575 { 
+   	label=PlaySession
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   PlaySession1481051245XXXsubmit2098833845[
+	label="+ submit()"
+	style=filled
+	fillcolor=white
+	tooltip="PlaySession
+
+ Checks a drop and updates the score. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_344843285 { 
+   	label=Layout
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Layout1481051245XXXanchorFor2099308[
+	label="+ anchorFor()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+null"
+	fontcolor=darkgreen
+];
+
+Layout1481051245XXXchipFor1965534933[
+	label="+ chipFor()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+null"
+	fontcolor=darkgreen
+];
+
+Layout1481051245XXXcopy1808118735[
+	label="+ copy()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+ A deep copy of this page. Every chip, anchor and caption gets a new id. "
+	fontcolor=darkgreen
+];
+
+Layout1481051245XXXremoveChip2099308[
+	label="+ removeChip()"
+	style=filled
+	fillcolor=white
+	tooltip="Layout
+
+ Removes a chip and the anchor it belongs to. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_48123974 { 
+   	label=PlayMode
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   PlayMode90771489XXXinstall397793931[
+	label="+ install()"
+	style=filled
+	fillcolor=white
+	tooltip="PlayMode
+
+ Called after the board has built its views. Attach behavior to them here. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_516043283 { 
+   	label=BoardView
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   BoardView1863590864XXXdisplay1994244853[
+	label="+ display()"
+	style=filled
+	fillcolor=white
+	tooltip="BoardView
+
+ Shows a layout in the given mode, rebuilding everything once. "
+	fontcolor=darkgreen
+];
+
+BoardView1863590864XXXrefresh0[
+	label="+ refresh()"
+	style=filled
+	fillcolor=white
+	tooltip="BoardView
+
+ Rebuilds the views from the layout, for example after an edit or to restart play. "
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_648420490 { 
+   	label=Anchor
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   Anchor1481051245XXXgetChipId0[
+	label="+ getChipId()"
+	style=filled
+	fillcolor=white
+	tooltip="Anchor
+
+null"
+	penwidth=4
+	fontcolor=darkgreen
+];
+} 
+
+subgraph cluster_887174621 { 
+   	label=AdminMode
+	labeljust=l
+	fillcolor=white
+	style=filled
+   
+   AdminMode90771489XXXinstall397793931[
+	label="+ install()"
+	style=filled
+	fillcolor=white
+	tooltip="AdminMode
+
+ Called after the board has built its views. Attach behavior to them here. "
+	fontcolor=darkgreen
+];
+} 
+} 
+} 
+
+'edges    
+AdminMode90771489XXXinstall397793931 -> Layout1481051245XXXchipFor1965534933;
+AdminMode90771489XXXinstall397793931 -> Layout1481051245XXXremoveChip2099308;
+BoardView1863590864XXXdisplay1994244853 -> Layout1481051245XXXchipFor1965534933;
+BoardView1863590864XXXdisplay1994244853 -> PlayMode90771489XXXinstall397793931;
+BoardView1863590864XXXrefresh0 -> Layout1481051245XXXchipFor1965534933;
+BoardView1863590864XXXrefresh0 -> PlayMode90771489XXXinstall397793931;
+JsonQuizStore1104171235XXXsave747974254 -> Anchor1481051245XXXgetChipId0;
+Layout1481051245XXXanchorFor2099308 -> Anchor1481051245XXXgetChipId0;
+Layout1481051245XXXchipFor1965534933 -> Anchor1481051245XXXgetChipId0;
+Layout1481051245XXXcopy1808118735 -> Anchor1481051245XXXgetChipId0;
+Layout1481051245XXXremoveChip2099308 -> Anchor1481051245XXXgetChipId0;
+PlayMode90771489XXXinstall397793931 -> PlaySession1481051245XXXsubmit2098833845;
+PlaySession1481051245XXXsubmit2098833845 -> Anchor1481051245XXXgetChipId0;
+Quiz1481051245XXXduplicatePage2025855158 -> Layout1481051245XXXcopy1808118735;
+    
+}
+@enduml

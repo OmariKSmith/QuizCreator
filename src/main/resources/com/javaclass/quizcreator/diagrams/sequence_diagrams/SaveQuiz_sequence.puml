@@ -1,0 +1,64 @@
+@startuml SaveQuiz
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor Admin
+participant MainWindow as Window
+participant FileChooser
+participant Quiz
+participant JsonQuizStore as Store
+participant "Jackson\n(ObjectMapper)" as Json
+participant "File system" as Disk
+participant Dialogs
+
+Admin -> Window : File > Save (Ctrl+S)
+Window -> Window : save()
+
+alt no file yet
+  Window -> Window : saveAs()
+  Window -> FileChooser : showSaveDialog(initial name = quiz name + .json)
+  alt Admin cancels
+    FileChooser --> Window : null
+    Window --> Admin : nothing saved (returns false)
+  else Admin picks a file
+    FileChooser --> Window : chosen file
+    Window -> Window : add ".json" if the name lacks it
+    Window -> Window : write(path)
+  end
+else a file is already open
+  Window -> Window : write(file)
+end
+
+== write(path) ==
+opt the quiz is still called "Untitled"
+  Window -> Quiz : setName(file name without .json)
+end
+Window -> Store : save(quiz, path)
+Store -> Json : build the JSON tree
+note right of Store
+  version 2, name, optional adminPassword (hash),
+  then a "pages" array. For each page:
+  name, work area size, and separate lists of
+  chips, anchors and captions.
+end note
+loop each page in the quiz
+  Store -> Quiz : getPages()
+  Store -> Store : writePage(node, layout)
+end
+Store -> Disk : write pretty-printed JSON to "name.json.tmp"
+alt write fails (disk full, no permission)
+  Disk --> Store : IOException
+  Store --> Window : IOException
+  Window -> Dialogs : error("Could not save the file. ...")
+  note right of Disk : the old file is untouched,\nbecause only the .tmp file was written
+else write succeeds
+  Store -> Disk : move .tmp over the real file (replace existing)
+  Disk --> Store : ok
+  Store --> Window : done
+  Window -> Window : file = path, dirty = false
+  Window -> Window : updateTitle() (the * disappears)
+  Window --> Admin : status("Saved name.json.")
+end
+@enduml

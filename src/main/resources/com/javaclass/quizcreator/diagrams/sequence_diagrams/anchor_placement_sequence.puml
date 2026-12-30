@@ -1,0 +1,73 @@
+@startuml AdminAnchorPlacement
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor Admin
+participant "MainWindow\n(admin bar)" as Window
+participant AdminMode as Admin_
+participant Layout as Page
+participant Quiz
+participant BoardView as Board
+participant "AnchorView\n+ Draggable" as Anchor
+participant SnapGrid as Grid
+participant JsonQuizStore as Store
+
+== Create the chip and its anchor ==
+Admin -> Window : type chip text and hint,\nclick Add Chip
+Window -> Window : text blank?
+alt blank
+  Window --> Admin : status("Type the chip's text first.")
+else has text
+  Window -> Admin_ : addChip(text, hint)
+  Admin_ -> Admin_ : pick next free spot\n(grid of default positions)
+  Admin_ -> Page : addChip(text, hint, x, y)
+  Page -> Page : create Chip and Anchor\n(new ids, one anchor per chip)
+  Page -> Quiz : markChanged()
+  Quiz -> Window : change listener\n(dirty = true, title shows *)
+  Page --> Admin_ : anchor
+  Admin_ -> Board : refresh()
+  Board -> Admin_ : uninstall()
+  Board -> Board : rebuild chip, anchor\nand caption views
+  Board -> Admin_ : install(board)
+  Admin_ -> Anchor : setState(ADMIN), label visible
+  Admin_ -> Anchor : makeMovable(...), right-click menu
+  Admin_ -> Anchor : pop animation on the new anchor
+  Admin_ --> Admin : status("Drag its orange anchor\nto where the chip belongs.")
+end
+
+== Place the anchor ==
+Admin -> Anchor : press on the anchor
+Anchor -> Admin_ : started()
+Admin_ -> Anchor : toFront()
+
+loop while the mouse moves
+  Admin -> Anchor : drag
+  Anchor -> Admin_ : constrain(proposed position)
+  Admin_ -> Grid : snap(x)
+  Grid --> Admin_ : x on the grid line\n(or unchanged if snapping is off)
+  Admin_ -> Grid : snap(y - workTop)
+  Grid --> Admin_ : y on the grid line
+  Admin_ -> Admin_ : clamp inside the work area
+  Admin_ --> Anchor : final position
+  Anchor -> Anchor : move the dot there
+end
+
+Admin -> Anchor : release mouse
+Anchor -> Admin_ : released()
+Admin_ -> Page : anchor.moveTo(x, y - workTop)
+note right of Page : positions are stored relative\nto the work area's top-left
+Admin_ -> Page : markChanged()
+Page -> Quiz : markChanged()
+Quiz -> Window : change listener\n(dirty = true)
+
+== Save ==
+Admin -> Window : File > Save
+Window -> Store : save(quiz, file)
+Store -> Store : write pages, chips,\nanchors, captions to a .tmp file
+Store -> Store : move .tmp over the real file
+Store --> Window : done
+Window -> Window : dirty = false
+Window --> Admin : status("Saved ...")
+@enduml

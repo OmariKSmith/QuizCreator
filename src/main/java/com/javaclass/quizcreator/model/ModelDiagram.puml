@@ -1,0 +1,197 @@
+@startuml QuizCreatorModel
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+hide empty members
+
+package "model" {
+
+  class Quiz {
+    - name : String
+    - passwordHash : String
+    + {static} blank(name) : Quiz
+    + getName() : String
+    + setName(name)
+    + getPages() : List<Layout>
+    + getPageCount() : int
+    + indexOf(page) : int
+    + addPage(pageName) : Layout
+    + duplicatePage(page) : Layout
+    + restorePage(page)
+    + renamePage(page, newName)
+    + removePage(page) : boolean
+    + movePage(page, offset)
+    + hasPassword() : boolean
+    + setPassword(password)
+    + checkPassword(typed) : boolean
+    + addChangeListener(listener)
+    + markChanged()
+  }
+
+  class Layout <<page>> {
+    + {static} DEFAULT_WORK_WIDTH : double
+    + {static} DEFAULT_WORK_HEIGHT : double
+    - name : String
+    - workWidth : double
+    - workHeight : double
+    + addChip(text, hint, x, y) : Anchor
+    + removeChip(chip)
+    + addCaption(text, color, size, bold, x, y) : Caption
+    + removeCaption(caption)
+    + copy(newName) : Layout
+    + getChips() : List<Chip>
+    + getAnchors() : List<Anchor>
+    + getCaptions() : List<Caption>
+    + findChip(id) : Optional<Chip>
+    + chipFor(anchor) : Chip
+    + anchorFor(chip) : Anchor
+    + addChangeListener(listener)
+    + markChanged()
+  }
+
+  class Chip {
+    - id : String
+    - text : String
+    - hint : String
+    - color : String
+    + getId() : String
+    + getText() : String
+    + setText(text)
+    + getHint() : String
+    + setHint(hint)
+    + getColor() : String
+    + setColor(color)
+  }
+
+  abstract class BoardElement {
+    - id : String
+    - x : double
+    - y : double
+    + getId() : String
+    + getX() : double
+    + getY() : double
+    + moveTo(x, y)
+  }
+
+  class Anchor {
+    - chipId : String
+    - order : Integer
+    + getChipId() : String
+    + getOrder() : Integer
+    + setOrder(order)
+  }
+
+  class Caption {
+    + {static} DEFAULT_COLOR : String
+    + {static} DEFAULT_SIZE : int
+    + {static} MIN_SIZE : int
+    + {static} MAX_SIZE : int
+    - text : String
+    - color : String
+    - fontSize : int
+    - bold : boolean
+    + getText() : String
+    + setText(text)
+    + getColor() : String
+    + setColor(color)
+    + getFontSize() : int
+    + setFontSize(size)
+    + isBold() : boolean
+    + setBold(bold)
+  }
+
+  class QuizRun {
+    - index : int
+    - misses : Integer[]
+    + QuizRun(quiz)
+    + isPlayable() : boolean
+    + getPages() : List<Layout>
+    + current() : Layout
+    + getCurrentIndex() : int
+    + getPageCount() : int
+    + jumpTo(pageIndex)
+    + recordFinished(session)
+    + hasNext() : boolean
+    + advance()
+    + isPlayed(pageIndex) : boolean
+    + getPageMisses(pageIndex) : int
+    + getTotalMisses() : int
+  }
+
+  class PlaySession {
+    - misses : int
+    - filledAnchorIds : Set<String>
+    + PlaySession(layout, order)
+    + submit(chip, anchor) : DropResult
+    + isFilled(anchor) : boolean
+    + isOpen(anchor) : boolean
+    + getMisses() : int
+    + getFilledCount() : int
+    + isComplete() : boolean
+  }
+
+  interface PlayOrder <<strategy>> {
+    + isAllowed(anchor, session) : boolean
+  }
+
+  class NumberedOrder {
+    + isAllowed(anchor, session) : boolean
+  }
+
+  enum DropResult {
+    CORRECT
+    WRONG
+    NOT_AVAILABLE
+  }
+
+  class ColorCode <<utility>> {
+    + {static} isValid(color) : boolean
+    + {static} normalize(color, fallback) : String
+  }
+}
+
+package "security" {
+  class PasswordHasher <<utility>> {
+    + {static} hash(password) : String
+    + {static} matches(typed, stored) : boolean
+  }
+}
+
+' ----- structure -----
+Quiz "1" *-- "1..*" Layout : pages
+Layout "1" *-- "0..*" Chip : chips
+Layout "1" *-- "0..*" Anchor : anchors
+Layout "1" *-- "0..*" Caption : captions
+
+BoardElement <|-- Anchor
+BoardElement <|-- Caption
+
+Anchor ..> Chip : refers to by chipId\n(exactly one anchor per chip)
+
+' ----- playing -----
+QuizRun ..> Quiz : reads pages with chips
+QuizRun "1" o-- "1..*" Layout : playable pages
+QuizRun ..> PlaySession : records misses of
+PlaySession --> Layout
+PlaySession --> PlayOrder
+PlaySession ..> DropResult : returns
+NumberedOrder .up.|> PlayOrder
+PlayOrder ..> PlaySession : asks isFilled(...)
+
+' ----- helpers -----
+Quiz ..> PasswordHasher
+Chip ..> ColorCode
+Caption ..> ColorCode
+
+note right of Quiz
+  Observer: page edits are forwarded
+  to the quiz's change listeners,
+  so the window can show "unsaved".
+end note
+
+note bottom of PlayOrder
+  Strategy: NumberedOrder opens an anchor
+  only when all lower order numbers are filled.
+  Blank order = open at any time.
+end note
+@enduml

@@ -1,0 +1,105 @@
+@startuml AdminRightClickEdit
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+
+actor Admin
+participant "ChipView / AnchorView\n/ CaptionView" as View
+participant AdminMode as Mode
+participant ContextMenu as Menu
+participant "Dialog\n(ChipDialog, ChipColorDialog,\nCaptionDialog, order input)" as Dialog
+participant "Chip / Anchor /\nCaption" as Item
+participant Layout as Page
+participant Quiz
+participant MainWindow as Window
+participant BoardView as Board
+
+Admin -> View : right-click
+View -> Mode : onContextMenuRequested
+Mode -> Menu : build menu for this item
+Mode -> Menu : show(at the mouse position)
+Mode -> View : consume the event
+note right of Menu
+  Chip or anchor menu:
+    Edit chip...
+    Set color...
+    Set order number...
+    Delete chip
+  Caption menu:
+    Edit text...
+    Delete text
+end note
+
+alt Edit chip... (text and hint)
+  Admin -> Menu : choose Edit chip...
+  Menu -> Mode : editChip(chip)
+  Mode -> Dialog : show("Edit chip", text, hint)
+  alt Admin confirms
+    Dialog --> Mode : new text and hint
+    Mode -> Item : setText(), setHint()
+    Mode -> Page : markChanged()
+    Page -> Quiz : markChanged()
+    Quiz -> Window : change listener (dirty, title shows *)
+    Mode -> Board : refresh()
+    Mode --> Admin : status("Updated the chip.")
+  else Admin cancels
+    Dialog --> Mode : nothing changes
+  end
+
+else Set color...
+  Admin -> Menu : choose Set color...
+  Menu -> Mode : editChipColor(chip)
+  Mode -> Dialog : show(current color)
+  alt Admin confirms
+    Dialog --> Mode : #RRGGBB, or null for the default
+    Mode -> Item : chip.setColor(color)
+    note right of Item : ColorCode.normalize drops\nanything that is not #RRGGBB
+    Mode -> Page : markChanged()
+    Page -> Quiz : markChanged()
+    Quiz -> Window : dirty = true
+    Mode -> Board : refresh()
+    Mode --> Admin : status("Changed the chip's color.")
+  else Admin cancels
+    Dialog --> Mode : nothing changes
+  end
+
+else Set order number...
+  Admin -> Menu : choose Set order number...
+  Menu -> Mode : setOrder(layout.anchorFor(chip))
+  Mode -> Dialog : text input (current number)
+  Dialog --> Mode : answer
+  alt cancelled
+    Mode -> Mode : return
+  else blank
+    Mode -> Item : anchor.setOrder(null)
+    Mode -> Page : markChanged()
+    Mode -> Board : refresh()
+    Mode --> Admin : "can now be filled at any time"
+  else a whole number, 1 or more
+    Mode -> Item : anchor.setOrder(n)
+    Mode -> Page : markChanged()
+    Mode -> Board : refresh()
+    Mode --> Admin : "That anchor is now step n."
+  else anything else
+    Mode --> Admin : status("must be a whole number, 1 or more")
+    note right of Mode : nothing is changed
+  end
+
+else Edit text... (caption)
+  Admin -> Menu : choose Edit text...
+  Menu -> Mode : editCaption(caption)
+  Mode -> Dialog : show(text, color, size, bold)
+  alt Admin confirms
+    Dialog --> Mode : new values
+    Mode -> Item : setText(), setColor(), setFontSize(), setBold()
+    Mode -> Page : markChanged()
+    Page -> Quiz : markChanged()
+    Quiz -> Window : dirty = true
+    Mode -> Board : refresh()
+    Mode --> Admin : status("Updated the text.")
+  else Admin cancels
+    Dialog --> Mode : nothing changes
+  end
+end
+@enduml
