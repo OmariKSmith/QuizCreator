@@ -1,0 +1,14 @@
+I need code for a rotary volume dial. this dial will control volume for all sound effects in the app
+10. RotaryDial (stepRange[], image); void encode();
+20. VolumeRotaryDial  (stepRange[10] , maxVolume 100,. minVolume 0);
+21.  setMasterGainControl(SoundEffect);
+30. VolumeDialView()
+31.  VolumeDialView class will use the uploaded images to infer dial design.
+32. it is preferred that the uploaded dial image be used as the actual  dial texture
+33. Label "0" left 8 hours and "10" right 4 hours
+34.  //Look for impression on dial image
+35.  Impression is the aim point for the dial hours
+36.  dial should snap to hours
+37.   VolumeDialView should show snap points as Image or Line int lineLength
+38. default Line
+39.  // dont use the white part around the dial image
