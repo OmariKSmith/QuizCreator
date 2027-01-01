@@ -1,5 +1,8 @@
 package com.javaclass.quizcreator.app;
 
+import com.javaclass.quizcreator.dial.VolumeDialView;
+import com.javaclass.quizcreator.feedback.SoundEffects;
+import javafx.scene.Node;
 import com.javaclass.quizcreator.feedback.SoundCues;
 import com.javaclass.quizcreator.mode.AdminMode;
 import com.javaclass.quizcreator.mode.PlayMode;
@@ -38,6 +41,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+
+
 /**
  * The application window: menus, a mode bar, the scaled board and a status area.
  * It owns the current quiz and switches the board between play and admin mode.
@@ -56,6 +61,8 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
     private final BoardView board = new BoardView();
     private final PlayMode playMode;
     private final AdminMode adminMode;
+
+
 
     private final Label modeLabel = new Label();
     private final Label hintLabel = new Label();
@@ -76,6 +83,8 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
     private final HBox playBar = new HBox(8);
     private final SnapGrid grid = new SnapGrid();
 
+    private final Node volumeControl;      // null when the sounds cannot be turned up or down
+
     private Quiz quiz;
     /** The page shown in admin mode (and the one an empty quiz falls back to in play mode). */
     private Layout page;
@@ -87,6 +96,7 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
 
     public MainWindow(Stage stage, SoundCues sounds) {
         this.stage = stage;
+        this.volumeControl = createVolumeControl(sounds);
         this.playMode = new PlayMode(sounds, this);
         this.adminMode = new AdminMode(this::status, grid);
 
@@ -128,7 +138,11 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         modeLabel.getStyleClass().add("mode-label");
         HBox topBar = new HBox(10, playButton, adminButton,
-                new Separator(Orientation.VERTICAL), modeBar, spacer, modeLabel);
+                new Separator(Orientation.VERTICAL), modeBar, spacer);
+        if (volumeControl != null) {
+            topBar.getChildren().add(volumeControl);
+        }
+        topBar.getChildren().add(modeLabel);
         topBar.setAlignment(Pos.CENTER_LEFT);
         topBar.setPadding(new Insets(8, 12, 8, 12));
 
@@ -340,6 +354,22 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
 
         playBar.setAlignment(Pos.CENTER_LEFT);
         playBar.getChildren().addAll(restart, new Label("Go to:"), playPageBox, pageLabel);
+    }
+
+    /** The "Volume" label and dial, wired to the real sounds. Silent sounds get no dial. */
+    private static Node createVolumeControl(SoundCues sounds) {
+        if (!(sounds instanceof SoundEffects effects)) {
+            return null;
+        }
+        VolumeDialView dialView = new VolumeDialView();
+        var dial = dialView.getDial();
+        dial.setStepIndex(dial.getStepCount() - 1);   // start at full volume, as before
+        dial.setMasterGainControl(effects);
+        Label label = new Label("Volume");
+        HBox box = new HBox(6, label, dialView);
+        box.setAlignment(Pos.CENTER);
+        HBox.setMargin(box, new Insets(0, 14, 0, 0));
+        return box;
     }
 
     private void buildCenter() {

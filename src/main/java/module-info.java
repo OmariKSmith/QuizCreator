@@ -11,4 +11,5 @@ module com.javaclass.quizcreator {
     exports com.javaclass.quizcreator.mode;
     exports com.javaclass.quizcreator.app;
     exports com.javaclass.quizcreator.ui;
+    exports com.javaclass.quizcreator.dial;
 }

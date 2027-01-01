@@ -1,10 +1,8 @@
-package com.javaclass.quizcreator;
+package com.javaclass.quizcreator.dial;
 
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.javaclass.quizcreator.dial.DialArt;
 import javafx.geometry.VPos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
@@ -33,7 +31,7 @@ public class VolumeDialView extends Pane {
 
     public enum TickStyle { LINE, IMAGE }
 
-    private static final String DEFAULT_IMAGE = "volume-dial.png";
+    private static final String DEFAULT_IMAGE = "/com/javaclass/quizcreator/images/volume-dial.png";
     private static final Color TICK_IDLE = Color.web("#8a94a6");
     private static final Color TICK_ACTIVE = Color.web("#1f5fbf");
 
@@ -44,7 +42,7 @@ public class VolumeDialView extends Pane {
     private final Tooltip tooltip = new Tooltip();
 
     private double diameter = 32;
-    private int lineLength = 4;
+    private int lineLength = 2;
     private TickStyle tickStyle = TickStyle.LINE;
     private Image tickImage;
     private double centerX;
