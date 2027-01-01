@@ -11,6 +11,7 @@ import java.util.Objects;
  * optional admin password. This is the object that is saved to and loaded from a file.
  * A player works through the pages one after another in a single run.
  */
+//todo 1. change class name to QuizDAO 2. pages to quizPages
 public class Quiz {
     private String name;
     private String passwordHash;
