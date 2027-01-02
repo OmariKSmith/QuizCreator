@@ -65,6 +65,16 @@ public class Layout {
         markChanged();
         return anchor;
     }
+    /** Creates a chip and its anchor together, and returns the new anchor. */
+    public Anchor addChip(String text, String hint, String color,double x, double y) {
+        Chip chip = new Chip(newId(), text, hint,color);
+        Anchor anchor = new Anchor(newId(), chip.getId(), x, y, null);
+        chips.add(chip);
+        anchor.setOrder(chips.size());
+        anchors.add(anchor);
+        markChanged();
+        return anchor;
+    }
 
     /** Removes a chip and the anchor it belongs to. */
     public void removeChip(Chip chip) {

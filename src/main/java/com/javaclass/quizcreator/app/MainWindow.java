@@ -2,25 +2,20 @@ package com.javaclass.quizcreator.app;
 
 import com.javaclass.quizcreator.dial.VolumeDialView;
 import com.javaclass.quizcreator.feedback.SoundEffects;
+import com.javaclass.quizcreator.model.*;
+import com.javaclass.quizcreator.ui.*;
 import javafx.scene.Node;
 import com.javaclass.quizcreator.feedback.SoundCues;
 import com.javaclass.quizcreator.mode.AdminMode;
 import com.javaclass.quizcreator.mode.PlayMode;
-import com.javaclass.quizcreator.model.Layout;
-import com.javaclass.quizcreator.model.PlaySession;
-import com.javaclass.quizcreator.model.Quiz;
-import com.javaclass.quizcreator.model.QuizRun;
 import com.javaclass.quizcreator.persistence.JsonQuizStore;
 import com.javaclass.quizcreator.persistence.QuizStore;
-import com.javaclass.quizcreator.ui.BoardView;
-import com.javaclass.quizcreator.ui.Dialogs;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 
-import com.javaclass.quizcreator.ui.SnapGrid;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
@@ -30,14 +25,10 @@ import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Window;
 import javafx.util.StringConverter;
 import javafx.scene.input.KeyCombination;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
@@ -188,43 +179,118 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
         chipText.setPrefColumnCount(24);
         chipHint.setPromptText("Hint (optional)");
         chipHint.setPrefColumnCount(24);
-        Button addChip = new Button("Add Chip");
+        Button btAddChip = new Button("Add Chip");
         Runnable add = () -> {
-            String text = chipText.getText().strip();
+            ChipDialog dialog = new ChipDialog(owner(), "Add chip", "", "",Caption.DEFAULT_COLOR);
+            if (!dialog.showAndConfirm()) {
+                return;
+            }
+
+            board.refresh();
+            String text = dialog.text();
             if (text.isEmpty()) {
                 status("Type the chip's text first.");
                 return;
             }
-            adminMode.addChip(text, chipHint.getText().strip());
-            chipText.clear();
-            chipHint.clear();
-            chipText.requestFocus();
+            adminMode.addChip(text, dialog.hint(),dialog.color());
         };
-        addChip.setOnAction(e -> add.run());
-        chipText.setOnAction(e -> add.run());
-        chipHint.setOnAction(e -> add.run());
-        Button addText = new Button("Add Text…");
-        addText.setOnAction(e -> adminMode.addCaption());
+        btAddChip.setOnAction(e -> add.run());
+
+        Button btAddText = new Button("Add Text…");
+        btAddText.setOnAction(e -> adminMode.addCaption());
         adminBar.setAlignment(Pos.CENTER_LEFT);
         CheckBox snap = new CheckBox("Snap to grid");
         snap.selectedProperty().bindBidirectional(grid.enabledProperty());
+        CheckBox cbQuizTimer = new CheckBox("Enable quiz timer");
+        CheckBox cbQuizTimeLimit = new CheckBox("Enable quiz time limit");
+        CheckBox cbQuizPageTimer = new CheckBox("Enable quiz page timer");
+        CheckBox cbQuizPageTimeLimit = new CheckBox("Enable quiz page time limit");
 
-        Spinner<Integer> spacing = new Spinner<>(SnapGrid.MIN, SnapGrid.MAX, SnapGrid.DEFAULT, 5);
-        spacing.setEditable(true);
-        spacing.setPrefWidth(85);
-        spacing.disableProperty().bind(snap.selectedProperty().not());
-        spacing.valueProperty().addListener((o, was, is) -> grid.setSpacing(is));
-// A typed value is only applied when committed, so commit it when the field loses focus.
-        spacing.focusedProperty().addListener((o, was, focused) -> {
-            if (!focused) {
-                spacing.increment(0);
-            }
-        });
-        adminBar.getChildren().addAll(chipText, chipHint, addChip,
-                new Separator(Orientation.VERTICAL), addText,
-                new Separator(Orientation.VERTICAL), snap, spacing, new Label("px"));
+        Spinner<Integer> spnHours = new Spinner<>(0, 99, 0, 1);
+        spnHours.setEditable(true);
+        spnHours.setMaxWidth(50);
+        spnHours.setMinWidth(50);
+        spnHours.disableProperty().bind(cbQuizTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnMinutes = new Spinner<>(0, 9, 0, 1);
+        spnMinutes.setEditable(true);
+        spnMinutes.setMaxWidth(50);
+        spnMinutes.setMinWidth(50);
+        spnMinutes.disableProperty().bind(cbQuizTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnSeconds = new Spinner<>(0, 99, 0, 1);
+        spnSeconds.setEditable(true);
+        spnSeconds.setMaxWidth(50);
+        spnSeconds.setMinWidth(50);
+        spnSeconds.disableProperty().bind(cbQuizTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnNnSeconds = new Spinner<>(0, 99, 0, 1);
+        spnNnSeconds.setEditable(true);
+        spnNnSeconds.setMaxWidth(50);
+        spnNnSeconds.setMinWidth(50);
+        spnNnSeconds.disableProperty().bind(cbQuizTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnPageHours = new Spinner<>(0, 99, 0, 1);
+        spnPageHours.setEditable(true);
+        spnPageHours.setMaxWidth(50);
+        spnPageHours.setMinWidth(50);
+        spnPageHours.disableProperty().bind(cbQuizPageTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnPageMinutes = new Spinner<>(0, 9, 0, 1);
+        spnPageMinutes.setEditable(true);
+        spnPageMinutes.setMaxWidth(50);
+        spnPageMinutes.setMinWidth(50);
+        spnPageMinutes.disableProperty().bind(cbQuizPageTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnPageSeconds = new Spinner<>(0, 99, 0, 1);
+        spnPageSeconds.setEditable(true);
+        spnPageSeconds.setMaxWidth(50);
+        spnPageSeconds.setMinWidth(50);
+        spnPageSeconds.disableProperty().bind(cbQuizPageTimeLimit.selectedProperty().not());
+
+        Spinner<Integer> spnPageNnSeconds = new Spinner<>(0, 99, 0, 1);
+        spnPageNnSeconds.setEditable(true);
+        spnPageNnSeconds.setMaxWidth(50);
+        spnPageNnSeconds.setMinWidth(50);
+        spnPageNnSeconds.disableProperty().bind(cbQuizPageTimeLimit.selectedProperty().not());
+
+
+
+
+        GridPane grid= new GridPane();
+        grid.setHgap(5);
+        grid.setVgap(5);
+        grid.addRow(0,cbQuizTimer);
+        grid.addColumn(1,cbQuizTimeLimit);
+        grid.addColumn(2,spnHours);
+        grid.addColumn(3,spnMinutes);
+        grid.addColumn(4,spnSeconds);
+        grid.addColumn(5,spnNnSeconds);
+
+        grid.addRow(1,cbQuizPageTimer);
+        grid.addColumn(1,cbQuizPageTimeLimit);
+        grid.addColumn(2,spnPageHours);
+        grid.addColumn(3,spnPageMinutes);
+        grid.addColumn(4,spnPageSeconds);
+        grid.addColumn(5,spnPageNnSeconds);
+        grid.setHgap(5);
+        grid.setVgap(5);
+
+
+
+
+//        adminBar.getChildren().addAll(chipText, chipHint, addChip,
+//                new Separator(Orientation.VERTICAL), addText,
+//                new Separator(Orientation.VERTICAL), snap, spacing, new Label("px"));
+        adminBar.getChildren().addAll(btAddChip,
+                new Separator(Orientation.VERTICAL), btAddText,
+                new Separator(Orientation.VERTICAL),grid,new Separator(Orientation.VERTICAL));
     }
 
+
+    private Window owner() {
+        return board.getScene() == null ? null : board.getScene().getWindow();
+    }
     private void buildPageBar() {
         Label caption = new Label("Page:");
         pageBox.setConverter(new StringConverter<>() {
@@ -259,6 +325,21 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
             showAdminPage();
             status("Copied to \"" + page.getName() + "\". Rename it if you like.");
         });
+
+        CheckBox snap = new CheckBox("Snap to grid");
+        snap.selectedProperty().bindBidirectional(grid.enabledProperty());
+
+        Spinner<Integer> spinnerSnapGrid = new Spinner<>(SnapGrid.MIN, SnapGrid.MAX, SnapGrid.DEFAULT, 5);
+        spinnerSnapGrid.setEditable(true);
+        spinnerSnapGrid.setPrefWidth(85);
+        spinnerSnapGrid.disableProperty().bind(snap.selectedProperty().not());
+        spinnerSnapGrid.valueProperty().addListener((o, was, is) -> grid.setSpacing(is));
+// A typed value is only applied when committed, so commit it when the field loses focus.
+        spinnerSnapGrid.focusedProperty().addListener((o, was, focused) -> {
+            if (!focused) {
+                spinnerSnapGrid.increment(0);
+            }
+        });
         Button rename = new Button("Rename…");
         rename.setOnAction(e -> renamePage());
         Button earlier = new Button("◀ Earlier");
@@ -269,7 +350,7 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
         delete.setOnAction(e -> deletePage());
         pageBar.setAlignment(Pos.CENTER_LEFT);
         pageBar.setPadding(new Insets(0, 12, 8, 12));
-        pageBar.getChildren().addAll(caption, pageBox, add, rename, earlier, later, delete, duplicate);
+        pageBar.getChildren().addAll(caption, pageBox, add, rename, earlier, later, delete, duplicate, snap,spinnerSnapGrid, new Label("px"));
         setPageBarVisible(false);
     }
 
