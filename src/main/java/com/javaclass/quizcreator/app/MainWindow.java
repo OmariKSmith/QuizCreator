@@ -2,25 +2,20 @@ package com.javaclass.quizcreator.app;
 
 import com.javaclass.quizcreator.dial.VolumeDialView;
 import com.javaclass.quizcreator.feedback.SoundEffects;
+import com.javaclass.quizcreator.model.*;
+import com.javaclass.quizcreator.ui.*;
 import javafx.scene.Node;
 import com.javaclass.quizcreator.feedback.SoundCues;
 import com.javaclass.quizcreator.mode.AdminMode;
 import com.javaclass.quizcreator.mode.PlayMode;
-import com.javaclass.quizcreator.model.Layout;
-import com.javaclass.quizcreator.model.PlaySession;
-import com.javaclass.quizcreator.model.Quiz;
-import com.javaclass.quizcreator.model.QuizRun;
 import com.javaclass.quizcreator.persistence.JsonQuizStore;
 import com.javaclass.quizcreator.persistence.QuizStore;
-import com.javaclass.quizcreator.ui.BoardView;
-import com.javaclass.quizcreator.ui.Dialogs;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Optional;
 
-import com.javaclass.quizcreator.ui.SnapGrid;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
@@ -30,6 +25,7 @@ import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.*;
+import javafx.stage.Window;
 import javafx.util.StringConverter;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
@@ -188,21 +184,23 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
         chipText.setPrefColumnCount(24);
         chipHint.setPromptText("Hint (optional)");
         chipHint.setPrefColumnCount(24);
-        Button addChip = new Button("Add Chip");
+        Button btAddChip = new Button("Add Chip");
         Runnable add = () -> {
-            String text = chipText.getText().strip();
+            ChipDialog dialog = new ChipDialog(owner(), "Add chip", "", "",Caption.DEFAULT_COLOR);
+            if (!dialog.showAndConfirm()) {
+                return;
+            }
+
+            board.refresh();
+            String text = dialog.text();
             if (text.isEmpty()) {
                 status("Type the chip's text first.");
                 return;
             }
-            adminMode.addChip(text, chipHint.getText().strip());
-            chipText.clear();
-            chipHint.clear();
-            chipText.requestFocus();
+            adminMode.addChip(text, dialog.hint(),dialog.color());
         };
-        addChip.setOnAction(e -> add.run());
-        chipText.setOnAction(e -> add.run());
-        chipHint.setOnAction(e -> add.run());
+        btAddChip.setOnAction(e -> add.run());
+
         Button addText = new Button("Add Text…");
         addText.setOnAction(e -> adminMode.addCaption());
         adminBar.setAlignment(Pos.CENTER_LEFT);
@@ -220,11 +218,18 @@ public class MainWindow extends BorderPane implements PlayMode.Listener {
                 spacing.increment(0);
             }
         });
-        adminBar.getChildren().addAll(chipText, chipHint, addChip,
+//        adminBar.getChildren().addAll(chipText, chipHint, addChip,
+//                new Separator(Orientation.VERTICAL), addText,
+//                new Separator(Orientation.VERTICAL), snap, spacing, new Label("px"));
+        adminBar.getChildren().addAll(btAddChip,
                 new Separator(Orientation.VERTICAL), addText,
                 new Separator(Orientation.VERTICAL), snap, spacing, new Label("px"));
     }
 
+
+    private Window owner() {
+        return board.getScene() == null ? null : board.getScene().getWindow();
+    }
     private void buildPageBar() {
         Label caption = new Label("Page:");
         pageBox.setConverter(new StringConverter<>() {

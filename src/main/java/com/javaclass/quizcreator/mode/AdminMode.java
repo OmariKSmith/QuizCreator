@@ -98,6 +98,29 @@ public class AdminMode implements BoardMode {
         status.accept("Added \"" + text + "\". Drag its orange anchor to where the chip belongs.");
     }
 
+    public void addChip(String text, String hint,String color) {
+        int count = layout.getChips().size();
+        double x = Math.min(80 + (count % 8) * 140, layout.getWorkWidth() - 40);
+        double y = Math.min(60 + (count / 8) * 70, layout.getWorkHeight() - 40);
+        Anchor anchor = layout.addChip(text, hint,color, x, y);
+        board.refresh();
+        board.anchorViews().stream()
+                .filter(v -> v.getAnchor() == anchor)
+                .findFirst()
+                .ifPresent(v -> Animations.pop(v).play());   // draw the eye to the new anchor
+        status.accept("Added \"" + text + "\". Drag its orange anchor to where the chip belongs.");
+    }
+    private void editChip(Chip chip) {
+        ChipDialog dialog = new ChipDialog(owner(), "Edit chip", chip.getText(), chip.getHint(),chip.getColor());
+        if (dialog.showAndConfirm()) {
+            chip.setText(dialog.text());
+            chip.setHint(dialog.hint());
+            chip.setColor(dialog.color());
+            layout.markChanged();
+            board.refresh();
+            status.accept("Updated the chip.");
+        }
+    }
     /** Asks for caption details and adds the caption near the top of the work area. */
     public void addCaption() {
         CaptionDialog dialog = new CaptionDialog(owner(), "Add text", "", Caption.DEFAULT_COLOR,
@@ -180,16 +203,7 @@ public class AdminMode implements BoardMode {
         return new ContextMenu(edit, new SeparatorMenuItem(), delete);
     }
 
-    private void editChip(Chip chip) {
-        ChipDialog dialog = new ChipDialog(owner(), "Edit chip", chip.getText(), chip.getHint());
-        if (dialog.showAndConfirm()) {
-            chip.setText(dialog.text());
-            chip.setHint(dialog.hint());
-            layout.markChanged();
-            board.refresh();
-            status.accept("Updated the chip.");
-        }
-    }
+
 
     private void editChipColor(Chip chip) {
         ChipColorDialog dialog = new ChipColorDialog(owner(), chip.getColor());
